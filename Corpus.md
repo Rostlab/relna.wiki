@@ -11,11 +11,11 @@ Relna is a corpus of interactions between transcription factors and gene or gene
 
 to make identification of such interactions possible from natural text.
 
-A growing amount of research attributes dysfunctional transcription factors to several genetic irregularities and diseases (several oncogenes are transcription factors[^cancertherapy]). Additionally, several tumor suppressor genes are also transcription factors. Understanding their interactions with different genes and proteins could help design better cures.
+A growing amount of research attributes dysfunctional transcription factors to several genetic irregularities and diseases (several oncogenes are transcription factors[1](http://www.ncbi.nlm.nih.gov/pubmed/16475943)). Additionally, several tumor suppressor genes are also transcription factors. Understanding their interactions with different genes and proteins could help design better cures.
 
 Corpus Details
 -------------
-**Relna** consists of 140 abstracts semi-automatically annotated for transcription factors (TF) and gene or gene products (GGP). Both the TF and GGPs are normalized to both their **Entrez Gene ID** and **UniProt ID**. The relations between TFs and GGPs were manually annotated using TagTog[^tagtog].
+**Relna** consists of 140 abstracts semi-automatically annotated for transcription factors (TF) and gene or gene products (GGP). Both the TF and GGPs are normalized to both their **Entrez Gene ID** and **UniProt ID**. The relations between TFs and GGPs were manually annotated using TagTog[2](http://www.ncbi.nlm.nih.gov/pubmed/24715220).
 
 Document Selection
 ------------------------
@@ -27,7 +27,7 @@ Document Selection
 
 Named Entity Recognition
 -------------------------------
-A random sample of 140 abstracts is picked from the _base corpus_ for named entity recognition. We use state of the art GNormPlus[^gnormplus] for tagging our abstracts with gene or gene product names. GNormPlus currently annotates genes, gene families, species and domain-motifs. GNormPlus was accessed through its API[^gnormplusapi] and returns all results in the PubTator[^pubtator] format. GNormPlus also performs gene normalization against the Entrez Gene Database[^entrez]. The information of gene families, species and domain-motifs is ignored and **relna** focuses solely on genes (or gene products).
+A random sample of 140 abstracts is picked from the _base corpus_ for named entity recognition. We use state of the art GNormPlus[3](http://www.hindawi.com/journals/bmri/2015/918710/) for tagging our abstracts with gene or gene product names. GNormPlus currently annotates genes, gene families, species and domain-motifs. GNormPlus was accessed through its API[4](http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/) and returns all results in the PubTator[5](http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/Format.html) format. GNormPlus also performs gene normalization against the Entrez Gene Database[6](http://www.ncbi.nlm.nih.gov/gene). The information of gene families, species and domain-motifs is ignored and **relna** focuses solely on genes (or gene products).
 
 Each gene or gene product annotated by GNormPlus is cross-referenced with SwissProt using the Entrez Gene ID. It is important to note here that this process can be slightly error prone for two reasons:
 
@@ -36,7 +36,7 @@ Each gene or gene product annotated by GNormPlus is cross-referenced with SwissP
 
 After obtaining the UniProt IDs, we check each protein for the presence of the GO Term _GO:0003700_[^goterm], which indicates transcription factor activity. All gene or gene products having this term are labeled transcription factors, and those that do not are left as GGPs.
 
-In the final step, PubTator files are converted to the TagTog[^tagtogweb] format (_.html and .ann.json_) using a Python library PubTator2Anndoc[^converter]. The TagTog format can be accessed here[^tagtogwiki].
+In the final step, PubTator files are converted to the TagTog[7](http://tagtog.net) format (_.html and .ann.json_) using a Python library PubTator2Anndoc[8](https://github.com/ashishbaghudana/PubTator2Anndoc). The TagTog format can be accessed here[9](https://github.com/tagtog/tagtog-doc/wiki/tagtog-document-formats).
 
 Annotation Guidelines
 ---------------------------
@@ -80,23 +80,24 @@ Relna Corpus Statistics
 
 ![Relna Corpus Statistics](https://plot.ly/~ashish.baghudana/20.png)
 
+### References
 
-[^cancertherapy]: Libermann TA, Zerbini LF. [Targeting transcription factors for cancer gene therapy.](http://www.ncbi.nlm.nih.gov/pubmed/16475943) Curr Gene Ther. 2006;6(1):17-33.
+[1]: Libermann TA, Zerbini LF. [Targeting transcription factors for cancer gene therapy.](http://www.ncbi.nlm.nih.gov/pubmed/16475943) Curr Gene Ther. 2006;6(1):17-33.
 
-[^tagtog]: Cejuela JM, Mcquilton P, Ponting L, et al. [tagtog: interactive and text-mining-assisted annotation of gene mentions in PLOS full-text articles.](http://www.ncbi.nlm.nih.gov/pubmed/24715220) Database (Oxford). 2014;2014:bau033.
+[2]: Cejuela JM, Mcquilton P, Ponting L, et al. [tagtog: interactive and text-mining-assisted annotation of gene mentions in PLOS full-text articles.](http://www.ncbi.nlm.nih.gov/pubmed/24715220) Database (Oxford). 2014;2014:bau033.
 
-[^goterm]: [Gene Ontology 0003700 - transcription factor activity, sequence-specific DNA binding](http://amigo.geneontology.org/amigo/term/GO:0003700)
+[3]: [Gene Ontology 0003700 - transcription factor activity, sequence-specific DNA binding](http://amigo.geneontology.org/amigo/term/GO:0003700)
 
-[^gnormplus]: Wei CH, Kao HY, Lu Z. [GNormPlus: An Integrative Approach for Tagging Genes, Gene Families, and Protein Domains.](http://www.hindawi.com/journals/bmri/2015/918710/) Biomed Res Int. 2015;2015:918710.
+[4]: Wei CH, Kao HY, Lu Z. [GNormPlus: An Integrative Approach for Tagging Genes, Gene Families, and Protein Domains.](http://www.hindawi.com/journals/bmri/2015/918710/) Biomed Res Int. 2015;2015:918710.
 
-[^gnormplusapi]: Available at: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/. Accessed November 19, 2015.
+[5]: Available at: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/. Accessed November 19, 2015.
 
-[^pubtator]: Available at: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/Format.html. Accessed November 19, 2015.
+[6]: Available at: http://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/tmTools/Format.html. Accessed November 19, 2015.
 
-[^entrez]: Available at: http://www.ncbi.nlm.nih.gov/gene. Accessed November 19, 2015.
+[7]: Available at: http://www.ncbi.nlm.nih.gov/gene. Accessed November 19, 2015.
 
-[^converter]: Available at: https://github.com/ashishbaghudana/PubTator2Anndoc. Accessed November 19, 2015.
+[8]: Available at: http://tagtog.net. Accessed November 19, 2015.
 
-[^tagtogweb]: Available at: http://tagtog.net. Accessed November 19, 2015.
+[9]: Available at: https://github.com/ashishbaghudana/PubTator2Anndoc. Accessed November 19, 2015.
 
-[^tagtogwiki]: Available at: https://github.com/tagtog/tagtog-doc/wiki/tagtog-document-formats. Accessed November 19, 2015.
+[10]: Available at: https://github.com/tagtog/tagtog-doc/wiki/tagtog-document-formats. Accessed November 19, 2015.
