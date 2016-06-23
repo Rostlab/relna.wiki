@@ -7,3 +7,7 @@ You can find the thesis presentation [here](https://github.com/Rostlab/relna/fil
 ---
 
 [Relna corpus annotation guidelines summarized in previous application to BLAH2](https://gist.github.com/juanmirocks/192318cf4e615b653dd3)
+
+---
+
+[Older original relna project, in java, and with different goal](https://github.com/ashishbaghudana/mthesis-ashish)
